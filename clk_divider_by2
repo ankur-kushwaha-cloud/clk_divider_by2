@@ -1,0 +1,45 @@
+`timescale 1ns / 1ps
+module d_ff(
+input d,clk,rst,
+output reg q
+    );
+    always @(posedge clk)
+    begin
+    if(rst)
+    q<=0;
+    else
+    q<=d;
+    end
+endmodule
+
+module clk_divider_by2(
+input clk,rst,
+output q
+    );
+    d_ff A(~q,clk,rst,q);
+endmodule
+
+
+
+//Testbench Code
+`timescale 1ns / 1ps
+module clk_divider_by2_tb();
+reg clk,rst;
+wire q;
+clk_divider_by2 dut(clk,rst,q);
+
+initial
+clk=1;
+
+always
+#5 clk=~clk;
+
+initial
+begin
+rst=1;
+#10
+rst=0;
+#100
+$stop;
+end
+endmodule
